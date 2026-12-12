@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -6,6 +7,7 @@
   <meta name="theme-color" content="#f7f8f5">
   <meta name="description" content="林柏希的個人介紹頁，分享我的背景、興趣與專業技能。">
   <title>林柏希｜個人介紹</title>
+
   <style>
     :root {
       color-scheme: light;
@@ -40,8 +42,7 @@
       line-height: 1.7;
     }
 
-
-    /* DIGITAL DESIGNER 全屏背景图 */
+    /* DIGITAL DESIGNER 背景圖片 */
     .visual-hero {
       width: 100%;
       height: 600px;
@@ -57,11 +58,54 @@
       color: inherit;
     }
 
+    /* =========================
+       跑馬燈效果
+    ========================= */
+
+    .marquee {
+      width: 100%;
+      overflow: hidden;
+      background: #000000;
+      padding: 18px 0;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeMove 15s linear infinite;
+    }
+
+    .marquee-text {
+      flex-shrink: 0;
+      padding-right: 60px;
+      color: #ffffff;
+      font-size: 32px;
+      font-weight: bold;
+      letter-spacing: 8px;
+    }
+
+    @keyframes marqueeMove {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .marquee:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* 網頁主要寬度 */
     .page {
       width: min(1080px, calc(100% - 40px));
       margin: 0 auto;
     }
 
+    /* 導覽列 */
     .topbar {
       display: flex;
       align-items: center;
@@ -85,6 +129,7 @@
       color: var(--accent-dark);
     }
 
+    /* 個人介紹區 */
     .hero {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -170,6 +215,7 @@
       background: var(--accent-light);
     }
 
+    /* 個人照片卡片 */
     .photo-card {
       position: relative;
       display: grid;
@@ -264,7 +310,7 @@
       font-size: 12px;
     }
 
-    /* 有照片時的懸浮遮罩與文字效果 */
+    /* 照片懸浮效果 */
     .photo-upload.has-photo .photo-title,
     .photo-upload.has-photo .photo-hint {
       position: relative;
@@ -305,6 +351,7 @@
       display: none;
     }
 
+    /* 內容區 */
     .section {
       padding: 42px 0;
     }
@@ -360,6 +407,7 @@
       letter-spacing: 0.02em;
     }
 
+    /* 三欄資訊卡片 */
     .cards {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -408,6 +456,7 @@
       font-weight: 700;
     }
 
+    /* 聯絡方式 */
     .contact-card {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -461,6 +510,7 @@
       text-align: center;
     }
 
+    /* 平板與手機版 */
     @media (max-width: 760px) {
       .hero {
         grid-template-columns: 1fr;
@@ -515,6 +565,11 @@
         grid-template-columns: 1fr;
         padding: 14px;
       }
+
+      .marquee-text {
+        font-size: 23px;
+        letter-spacing: 5px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -522,21 +577,35 @@
       *::before,
       *::after {
         scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
+
 <body>
-  <!-- 頂部 DIGITAL DESIGNER 全屏背景圖 -->
+
+  <!-- 頂部 DIGITAL DESIGNER 背景 -->
   <section class="visual-hero" aria-label="DIGITAL DESIGNER 背景"></section>
 
+  <!-- 跑馬燈 -->
+  <div class="marquee" aria-label="我是林伯希">
+    <div class="marquee-track">
+      <span class="marquee-text">我是林伯希 ✦</span>
+      <span class="marquee-text" aria-hidden="true">我是林伯希 ✦</span>
+    </div>
+  </div>
+
   <main class="page">
+
+    <!-- 導覽列 -->
     <nav class="topbar" aria-label="主要導覽">
       <span class="brand">林柏希・個人頁</span>
       <a href="#contact">聯絡我 <span aria-hidden="true">↗</span></a>
     </nav>
 
+    <!-- 個人介紹 -->
     <header class="hero">
       <div>
         <p class="eyebrow">ABOUT ME</p>
@@ -545,12 +614,14 @@
           就讀黎明技術學院數位多媒體系。<br>
           <strong>喜歡簡單生活，也喜歡認真對待每一件事。</strong>
         </p>
+
         <div class="hero-actions">
           <a class="button" href="#about">認識我 <span aria-hidden="true">↓</span></a>
           <a class="button secondary" href="#contact">聯絡方式</a>
         </div>
       </div>
 
+      <!-- 個人照片 -->
       <div class="photo-card">
         <label class="photo-upload has-photo" for="photoInput">
           <input id="photoInput" type="file" accept="image/*" aria-label="選擇個人照片">
@@ -562,19 +633,23 @@
       </div>
     </header>
 
+    <!-- 關於我 -->
     <section class="section" id="about">
       <div class="section-heading">
         <h2>關於我</h2>
         <p>用好奇心探索，用認真把事情做好。</p>
       </div>
+
       <div class="about-card">
         <span class="quote-mark" aria-hidden="true">“</span>
         <p>喜歡簡單生活，也喜歡認真對待每一件事。</p>
       </div>
     </section>
 
+    <!-- 背景與興趣 -->
     <section class="section" aria-label="我的背景與興趣">
       <div class="cards">
+
         <article class="info-card">
           <p class="card-label">EDUCATION</p>
           <h3>黎明技術學院</h3>
@@ -598,15 +673,19 @@
             <span class="tag">微積分</span>
           </div>
         </article>
+
       </div>
     </section>
 
+    <!-- 聯繫方式 -->
     <section class="section" id="contact">
       <div class="section-heading">
         <h2>聯繫方式</h2>
         <p>歡迎與我聯繫。</p>
       </div>
+
       <div class="contact-card">
+
         <a class="contact-item" href="mailto:bd1151035@gmail.lit.edu.tw">
           <span class="contact-icon" aria-hidden="true">✉</span>
           <span>
@@ -614,6 +693,7 @@
             <span class="contact-value">bd1151035@gmail.lit.edu.tw</span>
           </span>
         </a>
+
         <div class="contact-item">
           <span class="contact-icon" aria-hidden="true">☏</span>
           <span>
@@ -621,20 +701,29 @@
             <span class="contact-value">5487707752</span>
           </span>
         </div>
+
       </div>
     </section>
 
-    <footer>© <span id="year"></span> 林柏希・個人介紹</footer>
+    <!-- 頁尾 -->
+    <footer>
+      © <span id="year"></span> 林柏希・個人介紹
+    </footer>
+
   </main>
 
+  <!-- JavaScript -->
   <script>
     const photoInput = document.getElementById("photoInput");
     const photoPreview = document.getElementById("photoPreview");
     const photoLabel = document.querySelector(".photo-upload");
+
     let currentPhotoUrl = null;
 
+    // 更換個人照片
     photoInput.addEventListener("change", () => {
       const file = photoInput.files && photoInput.files[0];
+
       if (!file) return;
 
       if (!file.type.startsWith("image/")) {
@@ -643,17 +732,28 @@
         return;
       }
 
-      if (currentPhotoUrl) URL.revokeObjectURL(currentPhotoUrl);
+      if (currentPhotoUrl) {
+        URL.revokeObjectURL(currentPhotoUrl);
+      }
+
       currentPhotoUrl = URL.createObjectURL(file);
+
       photoPreview.src = currentPhotoUrl;
       photoPreview.hidden = false;
+
       photoLabel.classList.add("has-photo");
+
       photoLabel.querySelector(".photo-icon").hidden = true;
+
       photoLabel.querySelector(".photo-title").textContent = "更換照片";
+
       photoLabel.querySelector(".photo-hint").textContent = "點擊此處重新選擇";
     });
 
-    document.getElementById("year").textContent = new Date().getFullYear();
+    // 自動更新年份
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
   </script>
+
 </body>
 </html>

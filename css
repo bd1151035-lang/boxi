@@ -1,0 +1,13 @@
+/* DIGITAL DESIGNER 全屏背景图 */
+.visual-hero {
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+
+    background-image: url("digital-designer.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    background-color: #000;
+}

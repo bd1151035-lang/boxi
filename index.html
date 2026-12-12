@@ -4,23 +4,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8f5">
+  <meta name="theme-color" content="#101112">
   <meta name="description" content="林柏希的個人介紹頁，分享我的背景、興趣與專業技能。">
   <title>林柏希｜個人介紹</title>
 
   <style>
     :root {
-      color-scheme: light;
-      --background: #f7f8f5;
-      --surface: #ffffff;
-      --surface-soft: #f1f3ed;
-      --text: #202a27;
-      --muted: #68736d;
-      --accent: #527b68;
-      --accent-dark: #365b49;
-      --accent-light: #e4eee7;
-      --line: #e7eae4;
-      --shadow: 0 20px 60px rgba(37, 57, 46, 0.08);
+      color-scheme: dark;
+      --background: #101112;
+      --surface: #1b1c1e;
+      --surface-soft: #242528;
+      --text: #f3efe6;
+      --muted: #aaa49a;
+      --accent: #c6a76b;
+      --accent-dark: #a9894f;
+      --accent-light: #383020;
+      --line: #38352f;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
       --radius: 24px;
     }
 
@@ -35,7 +35,8 @@
     body {
       margin: 0;
       background:
-        radial-gradient(ellipse at 10% 5%, rgba(218, 234, 221, 0.65), transparent 34rem),
+        radial-gradient(ellipse at 12% 8%, rgba(198, 167, 107, 0.10), transparent 34rem),
+        radial-gradient(ellipse at 88% 58%, rgba(198, 167, 107, 0.045), transparent 30rem),
         var(--background);
       color: var(--text);
       font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
@@ -65,7 +66,9 @@
     .marquee {
       width: 100%;
       overflow: hidden;
-      background: #000000;
+      background: #050505;
+      border-top: 1px solid rgba(198, 167, 107, 0.22);
+      border-bottom: 1px solid rgba(198, 167, 107, 0.22);
       padding: 18px 0;
       white-space: nowrap;
     }
@@ -126,7 +129,7 @@
     }
 
     .topbar a:hover {
-      color: var(--accent-dark);
+      color: var(--accent);
     }
 
     /* 個人介紹區 */
@@ -211,7 +214,7 @@
     }
 
     .button.secondary:hover {
-      border-color: #cbd9ce;
+      border-color: var(--accent);
       background: var(--accent-light);
     }
 
@@ -223,16 +226,16 @@
       place-items: center;
       overflow: hidden;
       padding: 22px;
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(198, 167, 107, 0.24);
       border-radius: 32px;
-      background: linear-gradient(145deg, #eaf1e9, #f8f5ec);
+      background: linear-gradient(145deg, #242321, #171819);
       box-shadow: var(--shadow);
     }
 
     .photo-card::before,
     .photo-card::after {
       position: absolute;
-      border: 1px solid rgba(82, 123, 104, 0.12);
+      border: 1px solid rgba(198, 167, 107, 0.13);
       border-radius: 50%;
       content: "";
       pointer-events: none;
@@ -258,9 +261,9 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      border: 1px dashed rgba(82, 123, 104, 0.48);
+      border: 1px dashed rgba(198, 167, 107, 0.55);
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(20, 20, 20, 0.82);
       color: var(--accent-dark);
       text-align: center;
       cursor: pointer;
@@ -284,7 +287,7 @@
     }
 
     .photo-upload:focus-within {
-      outline: 3px solid rgba(82, 123, 104, 0.35);
+      outline: 3px solid rgba(198, 167, 107, 0.32);
       outline-offset: 5px;
     }
 
@@ -379,10 +382,10 @@
     .about-card,
     .info-card,
     .contact-card {
-      border: 1px solid rgba(231, 234, 228, 0.9);
+      border: 1px solid rgba(198, 167, 107, 0.16);
       border-radius: var(--radius);
-      background: var(--surface);
-      box-shadow: 0 10px 35px rgba(37, 57, 46, 0.04);
+      background: linear-gradient(145deg, #1d1e20, #191a1c);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.20);
     }
 
     .about-card {
@@ -394,7 +397,7 @@
 
     .quote-mark {
       flex: 0 0 auto;
-      color: #a4c0aa;
+      color: #c6a76b;
       font-family: Georgia, serif;
       font-size: 62px;
       line-height: 1;
@@ -454,6 +457,7 @@
       color: var(--accent-dark);
       font-size: 13px;
       font-weight: 700;
+      border: 1px solid rgba(198, 167, 107, 0.18);
     }
 
     /* 聯絡方式 */
@@ -642,7 +646,7 @@
 
       <div class="about-card">
         <span class="quote-mark" aria-hidden="true">“</span>
-        <p>喜歡簡單生活，也喜歡認真對待每一件事。</p>
+        <p>我想成為一位世界的旁觀者，持續觀察與探索。多看、多學習，也勇於接受批評，讓每一次經歷成為充實生活的一部分，成就更好的自己。</p>
       </div>
     </section>
 
@@ -660,8 +664,10 @@
           <p class="card-label">INTERESTS</p>
           <h3>我的興趣</h3>
           <div class="tags">
-            <span class="tag">讀書</span>
-            <span class="tag">睡覺</span>
+            <span class="tag">拍照</span>
+            <span class="tag">紀錄生活</span>
+            <span class="tag">環遊世界</span>
+            <span class="tag">探索不同風景</span>
           </div>
         </article>
 
@@ -669,8 +675,9 @@
           <p class="card-label">SKILLS</p>
           <h3>我的技能</h3>
           <div class="tags">
-            <span class="tag">寫代碼</span>
-            <span class="tag">微積分</span>
+            <span class="tag">中文能力強</span>
+            <span class="tag">擅長跑步</span>
+            <span class="tag">製作美食</span>
           </div>
         </article>
 
